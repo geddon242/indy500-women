@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gentlemen, Start Your Engines!  —  Hailey Ready — Print Edition</title>
+<style>
+
+/* ── Screen styles ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #111;
+  color: #eee;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.print-btn {
+  position: fixed;
+  top: 18px; right: 18px;
+  z-index: 999;
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,.5);
+}
+.print-btn:hover { background: #c0392b; }
+
+.back-btn {
+  position: fixed;
+  top: 18px; left: 18px;
+  z-index: 999;
+  background: #2a2a4a;
+  color: #aaa;
+  border: 1px solid #444;
+  padding: 10px 18px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* ── Card / page ─────────────────────────────────────────── */
+.card {
+  width: 816px;           /* US Letter width at 96dpi */
+  height: 1056px;         /* US Letter height */
+  margin: 40px auto;
+  background: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 4px 32px rgba(0,0,0,.6);
+}
+
+/* header */
+.card-header {
+  padding: 16px 24px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.driver-name { font-size: 34px; font-weight: 800; color: #fff; letter-spacing: .3px; }
+.car-num     { font-size: 13px; color: rgba(255,255,255,.7); text-align: right; }
+.year-label  { font-size: 38px; font-weight: 900; color: #fff; line-height: 1; }
+
+/* photo */
+.card-photo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0d0d1a;
+  min-height: 420px;
+}
+.card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.no-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  font-size: 18px;
+  font-weight: bold;
+  color: rgba(255,255,255,.4);
+}
+
+/* divider */
+.card-divider {
+  height: 3px;
+  flex-shrink: 0;
+}
+
+/* photo credit overlay */
+.card-photo {
+  position: relative;
+}
+.photo-credit {
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  font-size: 9px;
+  color: rgba(255,255,255,0.75);
+  background: rgba(0,0,0,0.55);
+  padding: 2px 7px;
+  border-radius: 3px;
+  pointer-events: none;
+  letter-spacing: 0.2px;
+}
+@media print {
+  .photo-credit { color: rgba(0,0,0,0.5); background: rgba(255,255,255,0.7); }
+}
+
+/* stats */
+.card-stats {
+  padding: 16px 24px 14px;
+  background: #16213e;
+  flex-shrink: 0;
+}
+.stats-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 24px;
+}
+.stat-row { display: flex; gap: 8px; align-items: baseline; font-size: 16px; }
+.stat-key { color: #7a8fa8; font-weight: 600; min-width: 95px; flex-shrink: 0; }
+.stat-val { color: #dde; line-height: 1.4; }
+
+.finish-top10 { color: #f1c40f; font-weight: 700; }
+.finish-top20 { color: #2ecc71; font-weight: 700; }
+.finish-other { color: #e0e0e0; }
+
+/* badges */
+.badges {
+  display: flex; flex-wrap: wrap; gap: 5px;
+  margin-top: 12px;
+}
+.badge {
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* footer */
+.card-footer {
+  background: #0d0d1a;
+  padding: 7px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+.card-footer span { font-size: 9px; color: #556; }
+
+/* ── Print styles ────────────────────────────────────────── */
+@page { margin: 0; }
+
+* {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  color-adjust: exact !important;
+}
+
+@media print {
+  .print-btn, .back-btn { display: none !important; }
+
+  .card {
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    page-break-after: always;
+    break-after: page;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  /* last card: no trailing blank page */
+  .card:last-child {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* keep photo from being clipped */
+  .card-photo { min-height: 0; }
+  .card-photo img { object-fit: contain; }
+}
+
+</style>
+</head>
+<body>
+
+<a class="back-btn" href="gallery.html">← Back to Gallery</a>
+<button class="print-btn" onclick="window.print()">🖨 Print / Save as PDF</button>
+
+<!-- ═══════════════════════════════════════════════════════════
+     JANET GUTHRIE
+══════════════════════════════════════════════════════════════ -->
+
+<!-- JANET GUTHRIE — INTRO PAGE -->
+<div class="card">
+  <div style="background:#2ecc71;padding:12px 24px 10px;flex-shrink:0;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(0,0,0,0.45);margin-bottom:5px;">Indianapolis 500 — Career Profile</div>
+    <div style="font-size:40px;font-weight:900;color:#fff;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,0.18);">Janet Guthrie</div>
+    <div style="font-size:17px;color:rgba(0,0,0,0.62);margin-top:7px;font-weight:600;">The First Woman to Qualify and Race the Indianapolis 500</div>
+  </div>
+  <div style="position:relative;height:360px;background:#060d06;overflow:hidden;flex-shrink:0;">
+    <img src="images/39fe0f_05-28-Janet-Guthrie-1977-Indy-500.jpg"
+         alt="Janet Guthrie, 1977 Indianapolis 500"
+         style="width:100%;height:100%;object-fit:cover;object-position:center top;">
+    <div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,rgba(0,0,0,0.65));pointer-events:none;"></div>
+    <div class="photo-credit">IndyCar.com</div>
+  </div>
+  <div style="background:#1a1a2e;border-top:3px solid #2ecc71;padding:8px 24px;flex-shrink:0;display:flex;">
+    <div style="flex:1;text-align:center;border-right:1px solid rgba(255,255,255,0.1);">
+      <div style="font-size:32px;font-weight:900;color:#2ecc71;line-height:1;">3</div>
+      <div style="font-size:13px;color:#7a8fa8;text-transform:uppercase;letter-spacing:1.5px;margin-top:2px;">Race Starts</div>
+    </div>
+    <div style="flex:1;text-align:center;border-right:1px solid rgba(255,255,255,0.1);">
+      <div style="font-size:32px;font-weight:900;color:#f1c40f;line-height:1;">9th</div>
+      <div style="font-size:13px;color:#7a8fa8;text-transform:uppercase;letter-spacing:1.5px;margin-top:2px;">Best Finish</div>
+    </div>
+    <div style="flex:1;text-align:center;">
+      <div style="font-size:22px;font-weight:900;color:#dde;line-height:1;padding-top:4px;">1977–1979</div>
+      <div style="font-size:13px;color:#7a8fa8;text-transform:uppercase;letter-spacing:1.5px;margin-top:2px;">Racing Years</div>
+    </div>
+  </div>
+  <div style="background:#16213e;padding:8px 24px;flex:1;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2ecc71;margin-bottom:5px;">Indianapolis 500 Starts</div>
+    <table style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.14);">
+          <th style="text-align:left;padding:3px 10px 5px 0;color:#7a8fa8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;width:72px;">Year</th>
+          <th style="text-align:center;padding:3px 8px 5px;color:#7a8fa8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;width:110px;">Start</th>
+          <th style="text-align:center;padding:3px 8px 5px;color:#7a8fa8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;width:110px;">Finish</th>
+          <th style="text-align:left;padding:3px 0 5px 12px;color:#7a8fa8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:17px;color:#dde;font-weight:700;">1977</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:600;">26th</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:700;">29th</td>
+          <td style="padding:5px 0 5px 12px;font-size:13px;color:#7a8fa8;"><span style="color:#2ecc71;font-weight:600;">Historic first start</span> · Engine failure</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:17px;color:#dde;font-weight:700;">1978</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:600;">15th</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#f1c40f;font-weight:700;">9th ★</td>
+          <td style="padding:5px 0 5px 12px;font-size:13px;color:#7a8fa8;"><span style="color:#f1c40f;font-weight:600;">Career best</span> · Drove with fractured wrist</td>
+        </tr>
+        <tr>
+          <td style="padding:5px 12px 5px 0;font-size:17px;color:#dde;font-weight:700;">1979</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:600;">14th</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:700;">34th</td>
+          <td style="padding:5px 0 5px 12px;font-size:13px;color:#7a8fa8;">Burned piston, Lap 3 · Final start</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Janet Guthrie · Career Overview</span>
+  </div>
+</div>
+
+<!-- 1977 -->
+<div class="card">
+  <div class="card-header" style="background:#2ecc71">
+    <div class="driver-name">Janet Guthrie</div>
+    <div class="header-right">
+      <div class="year-label">1977</div>
+      <div class="car-num">Car #27</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/41d6d1_03-04-Classic-Rewind-1977Indy500.jpg" alt="Janet Guthrie #27 Bryant Heating & Cooling 1977">
+    <div class="photo-credit">Source: IndyCar.com</div>
+  </div>
+  <div class="card-divider" style="background:#2ecc71"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#2ecc71">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Lightning-Offenhauser</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#27 Bryant Heating &amp; Cooling Special</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Rolla Vollstedt</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsor</span><span class="stat-val">Bryant Heating &amp; Cooling</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">26th / <span class="finish-other">29th (engine failure)</span></span></div>
+    </div>
+    <div class="badges">
+      <span class="badge" style="background:#f1c40f; color:#000">🏆 FIRST WOMAN TO RACE THE 500</span>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Janet Guthrie · 1977</span>
+  </div>
+</div>
+
+<!-- 1978 -->
+<div class="card">
+  <div class="card-header" style="background:#2ecc71">
+    <div class="driver-name">Janet Guthrie</div>
+    <div class="header-right">
+      <div class="year-label">1978</div>
+      <div class="car-num">Car #51</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/9f12ae_GuthrieWildcat.jpg" alt="Janet Guthrie 1978 Wildcat">
+    <div class="photo-credit">Source: Wikimedia Commons</div>
+  </div>
+  <div class="card-divider" style="background:#2ecc71"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#2ecc71">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Wildcat-DGS</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#51 Texaco Star</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Janet Guthrie Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsor</span><span class="stat-val">Texaco Star</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">15th / <span class="finish-top10">9th ★ Career Best</span></span></div>
+    </div>
+    <div class="badges">
+      <span class="badge" style="background:#f1c40f; color:#000">Career Best Finish</span>
+      <span class="badge" style="background:#3498db">Drove with Fractured Wrist</span>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Janet Guthrie · 1978</span>
+  </div>
+</div>
+
+<!-- 1979 -->
+<div class="card">
+  <div class="card-header" style="background:#2ecc71">
+    <div class="driver-name">Janet Guthrie</div>
+    <div class="header-right">
+      <div class="year-label">1979</div>
+      <div class="car-num">Car #45</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/fd5468_1979-CAR-45.jpg" alt="Janet Guthrie 1979 #45 Texaco Star Lola-Cosworth">
+    <div class="photo-credit">Source: OpenWheel.com</div>
+  </div>
+  <div class="card-divider" style="background:#2ecc71"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#2ecc71">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Lola / Cosworth</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#45 Texaco Star</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Sherman Armstrong</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsor</span><span class="stat-val">Texaco Star</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">14th / <span class="finish-other">34th (burned piston, Lap 3)</span></span></div>
+    </div>
+    <div class="badges">
+      <span class="badge" style="background:#888">Guthrie's Final 500</span>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Janet Guthrie · 1979</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LYN ST. JAMES
+══════════════════════════════════════════════════════════════ -->
+
+<!-- LYN ST. JAMES — INTRO PAGE -->
+<div class="card">
+  <div style="background:#3498db;padding:12px 24px 10px;flex-shrink:0;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(0,0,0,0.4);margin-bottom:5px;">Indianapolis 500 — Career Profile</div>
+    <div style="font-size:40px;font-weight:900;color:#fff;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,0.18);">Lyn St. James</div>
+    <div style="font-size:17px;color:rgba(0,0,0,0.58);margin-top:7px;font-weight:600;">First Woman to Win the Indianapolis 500 Rookie of the Year Award</div>
+  </div>
+  <div style="position:relative;height:320px;background:#060c12;overflow:hidden;flex-shrink:0;">
+    <img src="images/067317_Qualifying1993.jpg"
+         alt="Lyn St. James"
+         style="width:100%;height:100%;object-fit:cover;object-position:center 20%;">
+    <div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,rgba(0,0,0,0.65));pointer-events:none;"></div>
+    <div class="photo-credit">lynstjames.com</div>
+  </div>
+  <div style="background:#1a1a2e;border-top:3px solid #3498db;padding:13px 30px;flex-shrink:0;display:flex;">
+    <div style="flex:1;text-align:center;border-right:1px solid rgba(255,255,255,0.1);">
+      <div style="font-size:32px;font-weight:900;color:#3498db;line-height:1;">7</div>
+      <div style="font-size:13px;color:#7a8fa8;text-transform:uppercase;letter-spacing:1.5px;margin-top:2px;">Race Starts</div>
+    </div>
+    <div style="flex:1;text-align:center;border-right:1px solid rgba(255,255,255,0.1);">
+      <div style="font-size:32px;font-weight:900;color:#e67e22;line-height:1;">11th</div>
+      <div style="font-size:13px;color:#7a8fa8;text-transform:uppercase;letter-spacing:1.5px;margin-top:2px;">Best Finish</div>
+    </div>
+    <div style="flex:1;text-align:center;">
+      <div style="font-size:22px;font-weight:900;color:#dde;line-height:1;padding-top:4px;">1992–2000</div>
+      <div style="font-size:13px;color:#7a8fa8;text-transform:uppercase;letter-spacing:1.5px;margin-top:2px;">Racing Years</div>
+    </div>
+  </div>
+  <div style="background:#16213e;padding:8px 24px;flex:1;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#3498db;margin-bottom:5px;">Indianapolis 500 Starts</div>
+    <table style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.14);">
+          <th style="text-align:left;padding:3px 10px 5px 0;color:#7a8fa8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;width:72px;">Year</th>
+          <th style="text-align:center;padding:3px 8px 5px;color:#7a8fa8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;width:110px;">Start</th>
+          <th style="text-align:center;padding:3px 8px 5px;color:#7a8fa8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;width:110px;">Finish</th>
+          <th style="text-align:left;padding:3px 0 5px 12px;color:#7a8fa8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:20px;color:#dde;font-weight:700;">1992</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#aab;font-weight:600;">27th</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#e67e22;font-weight:700;">11th ★</td>
+          <td style="padding:5px 0 5px 14px;font-size:15px;color:#7a8fa8;"><span style="color:#3498db;font-weight:600;">Rookie of the Year</span> · Indy debut</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:20px;color:#dde;font-weight:700;">1993</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#aab;font-weight:600;">21st</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#aab;font-weight:700;">25th</td>
+          <td style="padding:5px 0 5px 14px;font-size:15px;color:#7a8fa8;"></td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:20px;color:#dde;font-weight:700;">1994</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#2ecc71;font-weight:700;">6th</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#aab;font-weight:700;">19th</td>
+          <td style="padding:5px 0 5px 14px;font-size:15px;color:#7a8fa8;"><span style="color:#2ecc71;font-weight:600;">Career best qualifying</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:20px;color:#dde;font-weight:700;">1995</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#aab;font-weight:600;">28th</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#aab;font-weight:700;">32nd</td>
+          <td style="padding:5px 0 5px 14px;font-size:15px;color:#7a8fa8;"></td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:20px;color:#dde;font-weight:700;">1996</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#aab;font-weight:600;">18th</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#aab;font-weight:700;">14th</td>
+          <td style="padding:5px 0 5px 14px;font-size:15px;color:#7a8fa8;">First IRL-era start</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:20px;color:#dde;font-weight:700;">1997</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#aab;font-weight:600;">34th</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#aab;font-weight:700;">13th</td>
+          <td style="padding:5px 0 5px 14px;font-size:15px;color:#7a8fa8;"></td>
+        </tr>
+        <tr>
+          <td style="padding:5px 12px 5px 0;font-size:20px;color:#dde;font-weight:700;">2000</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#aab;font-weight:600;">32nd</td>
+          <td style="padding:5px 12px;text-align:center;font-size:18px;color:#aab;font-weight:700;">32nd</td>
+          <td style="padding:5px 0 5px 14px;font-size:15px;color:#7a8fa8;"><span style="color:#888;font-weight:600;">Final start</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Lyn St. James · Career Overview</span>
+  </div>
+</div>
+
+<!-- 1992 -->
+<div class="card">
+  <div class="card-header" style="background:#3498db">
+    <div class="driver-name">Lyn St. James</div>
+    <div class="header-right">
+      <div class="year-label">1992</div>
+      <div class="car-num">Car #90</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/071a08_1992-CAR-90.jpeg" alt="Lyn St. James 1992 #90 Agency Rent-A-Car">
+    <div class="photo-credit">Source: OpenWheel.com</div>
+  </div>
+  <div class="card-divider" style="background:#3498db"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#3498db">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Lola / Chevrolet Indy A</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#90</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Dick Simon Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsors</span><span class="stat-val">Agency Rent-A-Car · JCPenney</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">27th / <span class="finish-top10">11th</span></span></div>
+    </div>
+    <div class="badges">
+      <span class="badge" style="background:#3498db">🏆 Rookie of the Year</span>
+      <span class="badge" style="background:#888">1st Woman to Win ROY</span>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Lyn St. James · 1992</span>
+  </div>
+</div>
+
+<!-- 1993 -->
+<div class="card">
+  <div class="card-header" style="background:#3498db">
+    <div class="driver-name">Lyn St. James</div>
+    <div class="header-right">
+      <div class="year-label">1993</div>
+      <div class="car-num">Car #90</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/4101b5_lyn-st-james-indianapolis-500-1993.jpg" alt="Lyn St. James 1993">
+    <div class="photo-credit">Source: lynstjames.com</div>
+  </div>
+  <div class="card-divider" style="background:#3498db"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#3498db">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Lola / Ford Cosworth XB</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#90</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Dick Simon Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsors</span><span class="stat-val">JCPenney · Nike · American Woman</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">21st / <span class="finish-other">25th</span></span></div>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Lyn St. James · 1993</span>
+  </div>
+</div>
+
+<!-- 1994 -->
+<div class="card">
+  <div class="card-header" style="background:#3498db">
+    <div class="driver-name">Lyn St. James</div>
+    <div class="header-right">
+      <div class="year-label">1994</div>
+      <div class="car-num">Car #90</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/28c215_the-lola-cosworth-of-lyn-st-james-drives.jpg" alt="Lyn St. James 1994 Lola Cosworth">
+    <div class="photo-credit">Source: Getty Images via Hearst</div>
+  </div>
+  <div class="card-divider" style="background:#3498db"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#3498db">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Lola / Ford Cosworth XB</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#90</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Dick Simon Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsors</span><span class="stat-val">Spirit of American Woman · JCPenney</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">6th / <span class="finish-top20">19th</span></span></div>
+    </div>
+    <div class="badges">
+      <span class="badge" style="background:#3498db">Best Qualifying (6th)</span>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Lyn St. James · 1994</span>
+  </div>
+</div>
+
+<!-- 1995 -->
+<div class="card">
+  <div class="card-header" style="background:#3498db">
+    <div class="driver-name">Lyn St. James</div>
+    <div class="header-right">
+      <div class="year-label">1995</div>
+      <div class="car-num">Car #90</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/0dceda_lyn-st-james-at-the-indianapolis-motor-s.jpg" alt="Lyn St. James 1995">
+    <div class="photo-credit">Source: thegirlswho-motorsport.com</div>
+  </div>
+  <div class="card-divider" style="background:#3498db"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#3498db">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Lola / Ford Cosworth XB</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#90</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Dick Simon Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsor</span><span class="stat-val">Whitlock Auto Supply</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">28th / <span class="finish-other">32nd</span></span></div>
+    </div>
+    <div class="badges">
+      <span class="badge" style="background:#888">Final CART-Era Entry</span>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Lyn St. James · 1995</span>
+  </div>
+</div>
+
+<!-- 1996 -->
+<div class="card">
+  <div class="card-header" style="background:#3498db">
+    <div class="driver-name">Lyn St. James</div>
+    <div class="header-right">
+      <div class="year-label">1996</div>
+      <div class="car-num">Car #45</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/4bc8db_45c.jpg" alt="Lyn St. James 1996 #45 Spirit of San Antonio">
+    <div class="photo-credit">Source: The Auto Channel</div>
+  </div>
+  <div class="card-divider" style="background:#3498db"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#3498db">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Lola / Ford Cosworth XB</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#45</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Zunne Group Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsor</span><span class="stat-val">Spirit of San Antonio</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">18th / <span class="finish-top20">14th</span></span></div>
+    </div>
+    <div class="badges">
+      <span class="badge" style="background:#3498db">First IRL-Era Start</span>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Lyn St. James · 1996</span>
+  </div>
+</div>
+
+<!-- 1997 -->
+<div class="card">
+  <div class="card-header" style="background:#3498db">
+    <div class="driver-name">Lyn St. James</div>
+    <div class="header-right">
+      <div class="year-label">1997</div>
+      <div class="car-num">Car #90</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/249713_s-l1600.webp" alt="Lyn St. James 1997 Dallara Lifetime TV" style="object-position: 48% 28%; transform: rotate(-4deg) scale(1.38); transform-origin: 50% 85%;">
+    <div class="photo-credit">eBay / Photo Print</div>
+  </div>
+  <div class="card-divider" style="background:#3498db"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#3498db">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Dallara / Nissan Infiniti Indy</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#90</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">LSJ Racing / Hemelgarn Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsors</span><span class="stat-val">Lifetime TV · Cinergy · Delta Faucet</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">34th / <span class="finish-top20">13th</span></span></div>
+    </div>
+    <div class="badges">
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Lyn St. James · 1997</span>
+  </div>
+</div>
+
+<!-- 2000 -->
+<div class="card">
+  <div class="card-header" style="background:#3498db">
+    <div class="driver-name">Lyn St. James</div>
+    <div class="header-right">
+      <div class="year-label">2000</div>
+      <div class="car-num">Car #90</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/1f8329_2000-Yellow-Freight.jpg" alt="Lyn St. James 2000 Yellow Freight">
+    <div class="photo-credit">Source: Facebook</div>
+  </div>
+  <div class="card-divider" style="background:#3498db"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#3498db">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">G-Force / Oldsmobile Aurora</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#90</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Dick Simon Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsor</span><span class="stat-val">Yellow Freight Systems</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">32nd / <span class="finish-other">32nd</span></span></div>
+    </div>
+    <div class="badges">
+      <span class="badge" style="background:#888">Final Indy 500 Start</span>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Lyn St. James · 2000</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     DANICA PATRICK
+══════════════════════════════════════════════════════════════ -->
+
+<!-- DANICA PATRICK — INTRO PAGE -->
+<div class="card">
+  <div style="background:#e74c3c;padding:12px 24px 10px;flex-shrink:0;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(0,0,0,0.4);margin-bottom:5px;">Indianapolis 500 — Career Profile</div>
+    <div style="font-size:40px;font-weight:900;color:#fff;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,0.18);">Danica Patrick</div>
+    <div style="font-size:17px;color:rgba(0,0,0,0.58);margin-top:7px;font-weight:600;">The First Woman to Ever Hold the Lead in the Indianapolis 500</div>
+  </div>
+  <div style="position:relative;height:280px;background:#100808;overflow:hidden;flex-shrink:0;">
+    <div style="position:absolute;inset:0;background-image:url('images/949ee5_2018_I500_Danica6_1600x800.jpg');background-size:cover;background-position:35% top;filter:blur(14px) brightness(0.45);transform:scale(1.08);"></div>
+    <img src="images/949ee5_2018_I500_Danica6_1600x800.jpg"
+         alt="Danica Patrick"
+         style="position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:35% center;">
+    <div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,rgba(0,0,0,0.65));pointer-events:none;z-index:2;"></div>
+    <div class="photo-credit" style="z-index:3;">IMS / IndyCar.com</div>
+  </div>
+  <div style="background:#1a1a2e;border-top:3px solid #e74c3c;padding:8px 24px;flex-shrink:0;display:flex;">
+    <div style="flex:1;text-align:center;border-right:1px solid rgba(255,255,255,0.1);">
+      <div style="font-size:32px;font-weight:900;color:#e74c3c;line-height:1;">8</div>
+      <div style="font-size:13px;color:#7a8fa8;text-transform:uppercase;letter-spacing:1.5px;margin-top:2px;">Race Starts</div>
+    </div>
+    <div style="flex:1;text-align:center;border-right:1px solid rgba(255,255,255,0.1);">
+      <div style="font-size:32px;font-weight:900;color:#f1c40f;line-height:1;">3rd</div>
+      <div style="font-size:13px;color:#7a8fa8;text-transform:uppercase;letter-spacing:1.5px;margin-top:2px;">Best Finish</div>
+    </div>
+    <div style="flex:1;text-align:center;">
+      <div style="font-size:22px;font-weight:900;color:#dde;line-height:1;padding-top:4px;">2005–2018</div>
+      <div style="font-size:13px;color:#7a8fa8;text-transform:uppercase;letter-spacing:1.5px;margin-top:2px;">Racing Years</div>
+    </div>
+  </div>
+  <div style="background:#16213e;padding:8px 24px;flex:1;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e74c3c;margin-bottom:5px;">Indianapolis 500 Starts</div>
+    <table style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.14);">
+          <th style="text-align:left;padding:3px 10px 5px 0;color:#7a8fa8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;width:72px;">Year</th>
+          <th style="text-align:center;padding:3px 8px 5px;color:#7a8fa8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;width:110px;">Start</th>
+          <th style="text-align:center;padding:3px 8px 5px;color:#7a8fa8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;width:110px;">Finish</th>
+          <th style="text-align:left;padding:3px 0 5px 12px;color:#7a8fa8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:17px;color:#dde;font-weight:700;">2005</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#f1c40f;font-weight:700;">4th</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#f1c40f;font-weight:700;">4th ★</td>
+          <td style="padding:5px 0 5px 12px;font-size:13px;color:#7a8fa8;"><span style="color:#e74c3c;font-weight:600;">Rookie of Year</span> · Led 19 laps</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:17px;color:#dde;font-weight:700;">2006</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:600;">10th</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#e67e22;font-weight:700;">8th</td>
+          <td style="padding:5px 0 5px 12px;font-size:13px;color:#7a8fa8;"></td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:17px;color:#dde;font-weight:700;">2007</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:600;">8th</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#e67e22;font-weight:700;">8th</td>
+          <td style="padding:5px 0 5px 12px;font-size:13px;color:#7a8fa8;"></td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:17px;color:#dde;font-weight:700;">2008</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:600;">5th</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:700;">22nd</td>
+          <td style="padding:5px 0 5px 12px;font-size:13px;color:#7a8fa8;"></td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:17px;color:#dde;font-weight:700;">2009</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:600;">10th</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#f1c40f;font-weight:700;">3rd ★</td>
+          <td style="padding:5px 0 5px 12px;font-size:13px;color:#7a8fa8;"><span style="color:#f1c40f;font-weight:600;">Women's record — still stands</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:17px;color:#dde;font-weight:700;">2010</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:600;">23rd</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#e67e22;font-weight:700;">6th</td>
+          <td style="padding:5px 0 5px 12px;font-size:13px;color:#7a8fa8;"></td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
+          <td style="padding:5px 12px 5px 0;font-size:17px;color:#dde;font-weight:700;">2011</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:600;">25th</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#e67e22;font-weight:700;">10th</td>
+          <td style="padding:5px 0 5px 12px;font-size:13px;color:#7a8fa8;">Final IndyCar-era start</td>
+        </tr>
+        <tr>
+          <td style="padding:5px 12px 5px 0;font-size:17px;color:#dde;font-weight:700;">2018</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:600;">7th</td>
+          <td style="padding:5px 10px;text-align:center;font-size:15px;color:#aab;font-weight:700;">30th</td>
+          <td style="padding:5px 0 5px 12px;font-size:13px;color:#7a8fa8;"><span style="color:#888;font-weight:600;">Farewell start</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Danica Patrick · Career Overview</span>
+  </div>
+</div>
+
+<!-- 2005 -->
+<div class="card">
+  <div class="card-header" style="background:#e74c3c">
+    <div class="driver-name">Danica Patrick</div>
+    <div class="header-right">
+      <div class="year-label">2005</div>
+      <div class="car-num">Car #16</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/8ea522_Danica_Patrick_27s_first_indy_500_car_at.jpg" alt="Danica Patrick 2005 #16">
+    <div class="photo-credit">Source: Wikimedia Commons</div>
+  </div>
+  <div class="card-divider" style="background:#e74c3c"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#e74c3c">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Panoz / Honda</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#16</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Rahal Letterman Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsors</span><span class="stat-val">Argent Mortgage · Pioneer</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">4th / <span class="finish-top10">4th ★ Led 19 Laps</span></span></div>
+    </div>
+    <div class="badges">
+      <span class="badge" style="background:#e74c3c">🏆 Rookie of the Year</span>
+      <span class="badge" style="background:#888">1st Woman to Lead Indy Laps</span>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Danica Patrick · 2005</span>
+  </div>
+</div>
+
+<!-- 2006 -->
+<div class="card">
+  <div class="card-header" style="background:#e74c3c">
+    <div class="driver-name">Danica Patrick</div>
+    <div class="header-right">
+      <div class="year-label">2006</div>
+      <div class="car-num">Car #16</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/f0a3aa_2006-CAR-16-INDY-500.jpeg" style="object-position: 75% 50%; transform: scale(1.65); transform-origin: 70% 50%;" alt="Danica Patrick 2006 on track">
+    <div class="photo-credit">Source: Wikimedia Commons</div>
+  </div>
+  <div class="card-divider" style="background:#e74c3c"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#e74c3c">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Panoz / Honda</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#16</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Rahal Letterman Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsor</span><span class="stat-val">Argent Mortgage</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">10th / <span class="finish-top10">8th</span></span></div>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Danica Patrick · 2006</span>
+  </div>
+</div>
+
+<!-- 2007 -->
+<div class="card">
+  <div class="card-header" style="background:#e74c3c">
+    <div class="driver-name">Danica Patrick</div>
+    <div class="header-right">
+      <div class="year-label">2007</div>
+      <div class="car-num">Car #7</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/e60e94_28patrick.600.1.jpg" alt="Danica Patrick 2007 Motorola">
+    <div class="photo-credit">Source: New York Times</div>
+  </div>
+  <div class="card-divider" style="background:#e74c3c"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#e74c3c">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Dallara / Honda</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#7</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Andretti Green Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsor</span><span class="stat-val">Motorola</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">8th / <span class="finish-top10">8th</span></span></div>
+    </div>
+    <div class="badges">
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Danica Patrick · 2007</span>
+  </div>
+</div>
+
+<!-- 2008 -->
+<div class="card">
+  <div class="card-header" style="background:#e74c3c">
+    <div class="driver-name">Danica Patrick</div>
+    <div class="header-right">
+      <div class="year-label">2008</div>
+      <div class="car-num">Car #7</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/1cbe33_12-07-Classic-Rewind-Motegi2008.jpg" alt="Danica Patrick 2008 Motorola">
+    <div class="photo-credit">Source: IndyCar.com</div>
+  </div>
+  <div class="card-divider" style="background:#e74c3c"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#e74c3c">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Dallara / Honda</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#7</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Andretti Green Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsor</span><span class="stat-val">Motorola</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">5th / <span class="finish-other">22nd</span></span></div>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Danica Patrick · 2008</span>
+  </div>
+</div>
+
+<!-- 2009 -->
+<div class="card">
+  <div class="card-header" style="background:#e74c3c">
+    <div class="driver-name">Danica Patrick</div>
+    <div class="header-right">
+      <div class="year-label">2009</div>
+      <div class="car-num">Car #7</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/550967_1280px-Danica_Patrick_Car_2009_Indy_500_.jpg" alt="Danica Patrick 2009 Boost Mobile">
+    <div class="photo-credit">Source: Wikimedia Commons (CC BY-SA 3.0)</div>
+  </div>
+  <div class="card-divider" style="background:#e74c3c"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#e74c3c">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Dallara / Honda</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#7</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Andretti Green Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsors</span><span class="stat-val">Boost Mobile · Motorola</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">10th / <span class="finish-top10">3rd ★ Women's Record</span></span></div>
+    </div>
+    <div class="badges">
+      <span class="badge" style="background:#e74c3c">🏆 Best Finish by a Woman at Indy (3rd)</span>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Danica Patrick · 2009</span>
+  </div>
+</div>
+
+<!-- 2010 -->
+<div class="card">
+  <div class="card-header" style="background:#e74c3c">
+    <div class="driver-name">Danica Patrick</div>
+    <div class="header-right">
+      <div class="year-label">2010</div>
+      <div class="car-num">Car #7</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/de2d33_Danica_Patrick_Car_2010_Indy_500_Practic.jpg" alt="Danica Patrick 2010 GoDaddy">
+    <div class="photo-credit">Source: Wikimedia Commons</div>
+  </div>
+  <div class="card-divider" style="background:#e74c3c"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#e74c3c">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Dallara / Honda</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#7</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Andretti Autosport</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsor</span><span class="stat-val">GoDaddy</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">23rd / <span class="finish-top10">6th</span></span></div>
+    </div>
+    <div class="badges">
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Danica Patrick · 2010</span>
+  </div>
+</div>
+
+<!-- 2011 -->
+<div class="card">
+  <div class="card-header" style="background:#e74c3c">
+    <div class="driver-name">Danica Patrick</div>
+    <div class="header-right">
+      <div class="year-label">2011</div>
+      <div class="car-num">Car #7</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/564b4f_Danica_Patrick_2011_Indy_Japan_300_Race_.jpg" alt="Danica Patrick 2011 GoDaddy">
+    <div class="photo-credit">Source: Wikimedia Commons</div>
+  </div>
+  <div class="card-divider" style="background:#e74c3c"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#e74c3c">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Dallara / Honda</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#7</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Andretti Autosport</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsor</span><span class="stat-val">GoDaddy</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">25th / <span class="finish-top10">10th</span></span></div>
+    </div>
+    <div class="badges">
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Danica Patrick · 2011</span>
+  </div>
+</div>
+
+<!-- 2018 -->
+<div class="card">
+  <div class="card-header" style="background:#e74c3c">
+    <div class="driver-name">Danica Patrick</div>
+    <div class="header-right">
+      <div class="year-label">2018</div>
+      <div class="car-num">Car #13</div>
+    </div>
+  </div>
+  <div class="card-photo">
+    <img src="images/778fed_usa_today_10844046.jpg" alt="Danica Patrick 2018 GoDaddy #13">
+    <div class="photo-credit">Source: USA Today / SB Nation</div>
+  </div>
+  <div class="card-divider" style="background:#e74c3c"></div>
+  <div class="card-stats">
+    <div class="stats-label" style="color:#e74c3c">Race Details</div>
+    <div class="stats-grid">
+      <div class="stat-row"><span class="stat-key">Chassis</span><span class="stat-val">Dallara / Chevrolet</span></div>
+      <div class="stat-row"><span class="stat-key">Car #</span><span class="stat-val">#13</span></div>
+      <div class="stat-row"><span class="stat-key">Team</span><span class="stat-val">Ed Carpenter Racing</span></div>
+      <div class="stat-row"><span class="stat-key">Sponsor</span><span class="stat-val">GoDaddy</span></div>
+      <div class="stat-row"><span class="stat-key">Start / Finish</span><span class="stat-val">7th / <span class="finish-other">30th</span></span></div>
+    </div>
+    <div class="badges">
+      <span class="badge" style="background:#888">Final Indianapolis 500 Start</span>
+    </div>
+  </div>
+  <div class="card-footer">
+    <span>Gentlemen, Start Your Engines!  —  Hailey Ready</span><span>Danica Patrick · 2018</span>
+  </div>
+</div>
+
+</body>
+</html>

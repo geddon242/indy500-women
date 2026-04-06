@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gentlemen, Start Your Engines!</title>
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #1a1a1a;
+    --card: #222;
+    --border: #333;
+    --accent: #e8a000;
+    --accent2: #c0392b;
+    --text: #e0e0e0;
+    --muted: #888;
+    --guthrie: #2ecc71;
+    --stjames: #3498db;
+    --patrick: #e74c3c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Georgia', serif;
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #111 0%, #1a1a1a 50%, #0a0a0a 100%);
+    border-bottom: 3px solid var(--accent);
+    padding: 40px 30px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '🏁';
+    font-size: 120px;
+    position: absolute;
+    left: -20px; top: -20px;
+    opacity: 0.06;
+  }
+  header::after {
+    content: '🏁';
+    font-size: 120px;
+    position: absolute;
+    right: -20px; bottom: -20px;
+    opacity: 0.06;
+  }
+  header h1 {
+    font-size: 2.4em;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  header p.subtitle {
+    color: var(--muted);
+    font-size: 1.05em;
+    font-style: italic;
+  }
+  header .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  header .stat {
+    text-align: center;
+  }
+  header .stat .num {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--accent);
+  }
+  header .stat .lbl {
+    font-size: 0.8em;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── Navigation ── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 30px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    font-size: 0.9em;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  nav a:hover { background: var(--card); }
+  nav a.guthrie  { border-color: var(--guthrie);  color: var(--guthrie); }
+  nav a.stjames  { border-color: var(--stjames);  color: var(--stjames); }
+  nav a.patrick  { border-color: var(--patrick);  color: var(--patrick); }
+
+  /* ── Driver Sections ── */
+  .driver-section {
+    padding: 50px 30px 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .driver-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+  }
+  .driver-swatch {
+    width: 8px;
+    height: 80px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .driver-header h2 {
+    font-size: 2em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .driver-bio {
+    color: var(--muted);
+    font-size: 0.92em;
+    max-width: 800px;
+    line-height: 1.7;
+  }
+  .driver-totals {
+    margin-left: auto;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .driver-totals .big {
+    font-size: 3em;
+    font-weight: bold;
+    line-height: 1;
+  }
+  .driver-totals .lbl {
+    font-size: 0.75em;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── Year Cards Grid ── */
+  .year-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .year-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .year-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+
+  .card-year-banner {
+    padding: 10px 16px;
+    font-size: 1.6em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-year-banner .car-num {
+    font-size: 0.6em;
+    background: rgba(255,255,255,0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+
+  .card-img-wrap {
+    position: relative;
+    background: #111;
+    height: 220px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .year-card:hover .card-img-wrap img {
+    transform: scale(1.05);
+  }
+  .card-img-wrap .img-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    background: #161616;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+    padding: 20px;
+    gap: 10px;
+  }
+  .card-img-wrap .img-placeholder .icon { font-size: 3em; }
+
+  .img-source-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0,0,0,0.7);
+    color: var(--muted);
+    font-size: 0.65em;
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .card-details {
+    padding: 16px;
+  }
+  .card-details .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid #2a2a2a;
+    font-size: 0.85em;
+  }
+  .card-details .detail-row:last-child { border-bottom: none; }
+  .card-details .detail-label {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.8em;
+  }
+  .card-details .detail-value {
+    color: var(--text);
+    text-align: right;
+    max-width: 60%;
+  }
+  .finish-highlight { font-weight: bold; }
+  .finish-top10 { color: #2ecc71; }
+  .finish-top20 { color: #f39c12; }
+  .finish-dnf   { color: #e74c3c; }
+
+  .notable-badge {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--accent);
+    color: #000;
+    font-size: 0.72em;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .notable-badge.silver { background: #bdc3c7; }
+  .notable-badge.blue   { background: #3498db; color: #fff; }
+
+  /* ── Lightbox ── */
+  #lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+  }
+  #lightbox.active { display: flex; }
+  #lightbox img {
+    max-width: 90vw;
+    max-height: 80vh;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    object-fit: contain;
+  }
+  #lightbox .lb-caption {
+    color: var(--text);
+    font-size: 0.95em;
+    text-align: center;
+    max-width: 700px;
+    padding: 0 20px;
+  }
+  #lightbox .lb-close {
+    position: absolute;
+    top: 20px; right: 30px;
+    font-size: 2em;
+    cursor: pointer;
+    color: var(--muted);
+    background: none;
+    border: none;
+    line-height: 1;
+  }
+  #lightbox .lb-close:hover { color: #fff; }
+
+  /* ── Download Script Section ── */
+  .download-section {
+    max-width: 1400px;
+    margin: 20px auto 60px;
+    padding: 0 30px;
+  }
+  .download-toggle {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95em;
+    color: var(--text);
+    width: 100%;
+    text-align: left;
+    transition: border-color 0.2s;
+  }
+  .download-toggle:hover { border-color: var(--accent); }
+  .download-toggle .icon { font-size: 1.4em; }
+  .download-content {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    padding: 20px;
+  }
+  .download-content.open { display: block; }
+  .download-content p {
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-size: 0.9em;
+  }
+  pre.script-code {
+    background: #0a0a0a;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    font-size: 0.82em;
+    line-height: 1.6;
+    color: #a8d8a8;
+    overflow-x: auto;
+    white-space: pre;
+    font-family: 'Courier New', monospace;
+  }
+  .copy-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 18px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85em;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+  .copy-btn:hover { background: #d4910a; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82em;
+    line-height: 2;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.6em; }
+    .driver-totals { display: none; }
+    .year-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <img id="lb-img" src="" alt="">
+  <div class="lb-caption" id="lb-caption"></div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <h1>🏎 Gentlemen, Start Your Engines!</h1>
+  <p class="subtitle">Race car liveries by year — Janet Guthrie · Lyn St. James · Danica Patrick</p>
+  <div class="stats-bar">
+    <div class="stat"><div class="num">18</div><div class="lbl">Race Starts</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">Trailblazing Drivers</div></div>
+    <div class="stat"><div class="num">1976–2018</div><div class="lbl">Years Covered</div></div>
+    <div class="stat"><div class="num">3rd</div><div class="lbl">Best Finish (Patrick, 2009)</div></div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#guthrie" class="guthrie">Janet Guthrie (1976–1980)</a>
+  <a href="#stjames" class="stjames">Lyn St. James (1992–2000)</a>
+  <a href="#patrick" class="patrick">Danica Patrick (2005–2018)</a>
+  <a href="gallery-v2.html" style="margin-left:16px;border-color:#aaa;color:#aaa;">Light Version ↗</a>
+  <a href="print.html" style="border-color:#aaa;color:#aaa;">Print / PDF Version ↗</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  JANET GUTHRIE                               -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="driver-section" id="guthrie">
+  <div class="driver-header">
+    <div class="driver-swatch" style="background:var(--guthrie)"></div>
+    <img src="images/39fe0f_05-28-Janet-Guthrie-1977-Indy-500.jpg" alt="Guthrie headshot" style="width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:center top;flex-shrink:0;border:3px solid var(--guthrie);margin-right:4px;">
+    <div>
+      <h2 style="color:var(--guthrie)">Janet Guthrie</h2>
+      <p class="driver-bio">The first woman to qualify and race in the Indianapolis 500, Guthrie first appeared at Indy in 1976 — passing rookie orientation but making no qualifying attempt. She returned in 1977 to break the gender barrier, then raced three consecutive 500s (1977–1979), with a remarkable 9th-place finish in 1978 while secretly driving with a fractured wrist. She attempted a 4th start in 1980 but did not qualify. An aerospace engineer and physicist before turning racer.</p>
+    </div>
+    <div class="driver-totals">
+      <div class="big" style="color:var(--guthrie)">3</div>
+      <div class="lbl">Indy 500 Starts</div>
+      <div style="margin-top:6px; color:var(--muted); font-size:0.85em">Best: 9th (1978)</div>
+    </div>
+  </div>
+
+  <div class="year-grid">
+
+    <div class="year-card" onclick="openLightbox('images/41d6d1_03-04-Classic-Rewind-1977Indy500.jpg','Janet Guthrie – 1977 Indianapolis 500. Car #27, Bryant Heating & Cooling Special, Lightning-Offenhauser. Team: Rolla Vollstedt. Historic first: the first woman ever to qualify and race in the Indy 500. Started 26th, finished 29th with engine failure.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--guthrie)">1977</span>
+        <span class="car-num" style="color:var(--guthrie)">#27</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/41d6d1_03-04-Classic-Rewind-1977Indy500.jpg"
+             alt="Janet Guthrie #27 Bryant Heating & Cooling Special at the 1977 Indianapolis 500"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: IndyCar.com</span>
+        </div>
+        <div class="img-source-badge">IndyCar.com</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Lightning-Offenhauser</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#27 Bryant Htg. & Cooling Special</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Rolla Vollstedt</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsor</span><span class="detail-value">Bryant Heating & Cooling</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">26th / <span class="finish-highlight finish-dnf">29th (engine failure)</span></span></div>
+        <div><span class="notable-badge" style="background:var(--guthrie);color:#000">🏆 FIRST WOMAN TO RACE THE 500</span></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/9f12ae_GuthrieWildcat.jpg','Janet Guthrie – 1978 Indianapolis 500. Car #51 Texaco Star, Wildcat-DGS chassis, Janet Guthrie Racing. She drove the entire race with a secretly fractured wrist — career best 9th-place finish.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--guthrie)">1978</span>
+        <span class="car-num" style="color:var(--guthrie)">#51</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/9f12ae_GuthrieWildcat.jpg"
+             alt="Janet Guthrie 1978 Indianapolis 500 — Wildcat-DGS race car"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: Wikimedia Commons</span>
+        </div>
+        <div class="img-source-badge">Wikimedia Commons</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Wildcat-DGS</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#51 Texaco Star</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Janet Guthrie Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsor</span><span class="detail-value">Texaco Star</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">15th / <span class="finish-highlight finish-top10">9th ★ Career Best</span></span></div>
+        <div><span class="notable-badge" style="background:var(--guthrie);color:#000">Career Best Finish</span><span class="notable-badge blue">Drove with Fractured Wrist</span></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/fd5468_1979-CAR-45.jpg','Janet Guthrie – 1979 Indianapolis 500. Car #45 Texaco Star, Lola-Cosworth, Sherman Armstrong team. Qualified 14th but a burned piston ended her race after 3 laps (classified 34th).')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--guthrie)">1979</span>
+        <span class="car-num" style="color:var(--guthrie)">#45</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/fd5468_1979-CAR-45.jpg"
+             alt="Janet Guthrie #45 Texaco Star Lola-Cosworth at the 1979 Indianapolis 500"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: OpenWheel.com</span>
+        </div>
+        <div class="img-source-badge">OpenWheel.com</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Lola / Cosworth</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#45 Texaco Star</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Sherman Armstrong</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsor</span><span class="detail-value">Texaco Star</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">14th / <span class="finish-highlight finish-dnf">34th (burned piston, Lap 3)</span></span></div>
+        <div><span class="notable-badge silver">Guthrie's Final 500</span></div>
+      </div>
+    </div>
+
+  </div><!-- /year-grid -->
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  LYN ST. JAMES                               -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="driver-section" id="stjames" style="border-top:1px solid var(--border)">
+  <div class="driver-header">
+    <div class="driver-swatch" style="background:var(--stjames)"></div>
+    <img src="images/067317_Qualifying1993.jpg" alt="Stjames headshot" style="width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:center 20%;flex-shrink:0;border:3px solid var(--stjames);margin-right:4px;">
+    <div>
+      <h2 style="color:var(--stjames)">Lyn St. James</h2>
+      <p class="driver-bio">The second woman to compete in the Indianapolis 500, St. James made her debut in 1992 and earned Rookie of the Year — the first woman ever to win that honor. She raced seven times (1992–2000), also failing to qualify in 1998 and 1999. Her best qualifying was 6th in 1994; her best finish was 11th in her debut year. She drove for Dick Simon Racing in the CART era (#90 JCPenney/Lola), transitioning to the IRL for 1996–2000.</p>
+    </div>
+    <div class="driver-totals">
+      <div class="big" style="color:var(--stjames)">7</div>
+      <div class="lbl">Indy 500 Starts</div>
+      <div style="margin-top:6px; color:var(--muted); font-size:0.85em">Best: 11th (1992)</div>
+    </div>
+  </div>
+
+  <div class="year-grid">
+
+    <div class="year-card" onclick="openLightbox('images/071a08_1992-CAR-90.jpeg','Lyn St. James\'s #90 Agency Rent-A-Car / JCPenney Lola/Chevrolet at a pit stop during the 1992 Indianapolis 500. She started 27th and finished 11th, winning Rookie of the Year — the first woman to earn that honor.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--stjames)">1992</span>
+        <span class="car-num" style="color:var(--stjames)">#90</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/071a08_1992-CAR-90.jpeg"
+             alt="Lyn St. James #90 Agency Rent-A-Car Lola at the 1992 Indianapolis 500"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: OpenWheel.com</span>
+        </div>
+        <div class="img-source-badge">OpenWheel.com</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Lola / Chevrolet Indy A</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#90</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Dick Simon Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsors</span><span class="detail-value">Agency Rent-A-Car · JCPenney</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">27th / <span class="finish-highlight finish-top20">11th</span></span></div>
+        <div><span class="notable-badge" style="background:var(--stjames);color:#fff">🏆 Rookie of the Year</span><span class="notable-badge silver">1st Woman to Win ROY</span></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/4101b5_lyn-st-james-indianapolis-500-1993.jpg','Lyn St. James at the 1993 Indianapolis 500. Car #90, Dick Simon Racing, Lola/Ford Cosworth XB. Sponsors: JCPenney, Nike. Started 21st, finished 25th.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--stjames)">1993</span>
+        <span class="car-num" style="color:var(--stjames)">#90</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/4101b5_lyn-st-james-indianapolis-500-1993.jpg"
+             alt="Lyn St. James at the 1993 Indianapolis 500"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: lynstjames.com</span>
+        </div>
+        <div class="img-source-badge">lynstjames.com</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Lola / Ford Cosworth XB</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#90</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Dick Simon Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsors</span><span class="detail-value">JCPenney · Nike · American Woman</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">21st / <span class="finish-highlight finish-dnf">25th</span></span></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/28c215_the-lola-cosworth-of-lyn-st-james-drives.jpg','Lyn St. James #90 Lola/Ford Cosworth XB on track at the 1994 Indianapolis 500. Dick Simon Racing. Sponsors: Spirit of American Woman, JCPenney. Started 6th (career best qualifying), finished 19th.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--stjames)">1994</span>
+        <span class="car-num" style="color:var(--stjames)">#90</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/28c215_the-lola-cosworth-of-lyn-st-james-drives.jpg"
+             alt="Lyn St. James #90 Lola/Ford Cosworth on track at the 1994 Indianapolis 500"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: Getty Images via Hearst</span>
+        </div>
+        <div class="img-source-badge">Getty Images via Hearst</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Lola / Ford Cosworth XB</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#90</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Dick Simon Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsors</span><span class="detail-value">Spirit of American Woman · JCPenney</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">6th / <span class="finish-highlight finish-top20">19th</span></span></div>
+        <div><span class="notable-badge blue">Best Qualifying (6th)</span></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/0dceda_lyn-st-james-at-the-indianapolis-motor-s.jpg','Lyn St. James at the Indianapolis Motor Speedway, 1995. Car #90, Dick Simon Racing, Lola/Ford Cosworth XB. Sponsor: Whitlock Auto Supply. Started 28th, finished 32nd.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--stjames)">1995</span>
+        <span class="car-num" style="color:var(--stjames)">#90</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/0dceda_lyn-st-james-at-the-indianapolis-motor-s.jpg"
+             alt="Lyn St. James at the Indianapolis Motor Speedway, 1995"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: thegirlswho-motorsport.com</span>
+        </div>
+        <div class="img-source-badge">thegirlswho-motorsport.com</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Lola / Ford Cosworth XB</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#90</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Dick Simon Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsor</span><span class="detail-value">Whitlock Auto Supply</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">28th / <span class="finish-highlight finish-dnf">32nd</span></span></div>
+        <div><span class="notable-badge silver">Final CART-Era Entry</span></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/4bc8db_45c.jpg','Lyn St. James at the wheel of car #45, a Lola T94, at the 1996 Indianapolis 500 (May 26, 1996). Zunne Group Racing. Sponsor: Spirit of San Antonio.. Started 18th, finished 14th.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--stjames)">1996</span>
+        <span class="car-num" style="color:var(--stjames)">#45</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/4bc8db_45c.jpg"
+             alt="Lyn St. James #45 Spirit of San Antonio car at the 1996 Indianapolis 500"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: The Auto Channel</span>
+        </div>
+        <div class="img-source-badge">The Auto Channel</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Lola / Ford Cosworth XB</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#45</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Zunne Group Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsor</span><span class="detail-value">Spirit of San Antonio</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">18th / <span class="finish-highlight finish-top20">14th</span></span></div>
+        <div><span class="notable-badge blue">First IRL-Era Start</span></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/249713_s-l1600.webp','Lyn St. James #90 Dallara/Nissan Infiniti Indy at the 1997 Indianapolis 500. LSJ Racing / Hemelgarn Racing. Sponsors: Lifetime TV, Cinergy, Delta Faucet.. Started 34th, finished 13th.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--stjames)">1997</span>
+        <span class="car-num" style="color:var(--stjames)">#90</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/249713_s-l1600.webp"
+             alt="Lyn St. James #90 Lifetime TV / Cinergy Dallara at the 1997 Indianapolis 500"
+             style="object-position: 48% 28%; transform: rotate(-4deg) scale(1.38); transform-origin: 50% 85%;"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: eBay / Photo Print</span>
+        </div>
+        <div class="img-source-badge">eBay / Photo Print</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Dallara / Nissan Infiniti Indy</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#90</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">LSJ Racing / Hemelgarn Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsors</span><span class="detail-value">Lifetime TV · Cinergy · Delta Faucet</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">34th / <span class="finish-highlight finish-top20">13th</span></span></div>
+        <div></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/1f8329_2000-Yellow-Freight.jpg','Lyn St. James #90 Yellow Freight Systems G-Force/Oldsmobile Aurora at the 2000 Indianapolis 500 — her final Indy 500 start. Dick Simon Racing. Started and finished 32nd.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--stjames)">2000</span>
+        <span class="car-num" style="color:var(--stjames)">#90</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/1f8329_2000-Yellow-Freight.jpg"
+             alt="Lyn St. James #90 Yellow Freight Systems G-Force at the 2000 Indianapolis 500"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: Facebook</span>
+        </div>
+        <div class="img-source-badge">lynstjames.com</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">G-Force / Oldsmobile Aurora</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#90</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Dick Simon Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsor</span><span class="detail-value">Yellow Freight Systems</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">32nd / <span class="finish-highlight finish-dnf">32nd</span></span></div>
+        <div><span class="notable-badge silver">Final Indy 500 Start</span></div>
+      </div>
+    </div>
+
+  </div><!-- /year-grid -->
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  DANICA PATRICK                              -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="driver-section" id="patrick" style="border-top:1px solid var(--border)">
+  <div class="driver-header">
+    <div class="driver-swatch" style="background:var(--patrick)"></div>
+    <img src="images/949ee5_2018_I500_Danica6_1600x800.jpg" alt="Patrick headshot" style="width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:70% top;flex-shrink:0;border:3px solid var(--patrick);margin-right:4px;">
+    <div>
+      <h2 style="color:var(--patrick)">Danica Patrick</h2>
+      <p class="driver-bio">Patrick burst onto the scene in 2005 as a 23-year-old rookie with Rahal Letterman Racing — leading 19 laps and finishing 4th, the best result by a woman at the time. Her 3rd-place finish in 2009 remains the women's record. She drove seven consecutive 500s (2005–2011) before her NASCAR career, then returned for a final farewell start in 2018 with Ed Carpenter Racing.</p>
+    </div>
+    <div class="driver-totals">
+      <div class="big" style="color:var(--patrick)">8</div>
+      <div class="lbl">Indy 500 Starts</div>
+      <div style="margin-top:6px; color:var(--muted); font-size:0.85em">Best: 3rd (2009)</div>
+    </div>
+  </div>
+
+  <div class="year-grid">
+
+    <div class="year-card" onclick="openLightbox('images/8ea522_Danica_Patrick_27s_first_indy_500_car_at.jpg','Danica Patrick\'s actual #16 Rahal Letterman Racing car on display at the Gilmore Car Museum — the car she drove in the 2005 Indianapolis 500.. She led 19 laps, finished 4th, and won Rookie of the Year.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--patrick)">2005</span>
+        <span class="car-num" style="color:var(--patrick)">#16</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/8ea522_Danica_Patrick_27s_first_indy_500_car_at.jpg"
+             alt="Danica Patrick's 2005 Indianapolis 500 car — #16 Rahal Letterman Racing, Gilmore Car Museum"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: Wikimedia Commons</span>
+        </div>
+        <div class="img-source-badge">Wikimedia Commons</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Panoz / Honda</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#16</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Rahal Letterman Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsors</span><span class="detail-value">Argent Mortgage · Pioneer</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">4th / <span class="finish-highlight finish-top10">4th ★ Led 19 Laps</span></span></div>
+        <div><span class="notable-badge" style="background:var(--patrick);color:#fff">🏆 Rookie of the Year</span><span class="notable-badge silver">1st Woman to Lead Indy Laps</span></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/f0a3aa_2006-CAR-16-INDY-500.jpeg','Danica Patrick on track at the 2006 Indianapolis 500. Car #16, Rahal Letterman Racing, Panoz/Honda. Sponsor: Argent Mortgage. Silver-and-. Started 10th, finished 8th.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--patrick)">2006</span>
+        <span class="car-num" style="color:var(--patrick)">#16</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/f0a3aa_2006-CAR-16-INDY-500.jpeg"
+             alt="Danica Patrick on track at the 2006 Indianapolis 500 — car #16 Argent Mortgage"
+             style="object-position: 55% 30%; transform: scale(1.65);"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: Wikimedia Commons</span>
+        </div>
+        <div class="img-source-badge">Wikimedia Commons</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Panoz / Honda</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#16</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Rahal Letterman Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsor</span><span class="detail-value">Argent Mortgage</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">10th / <span class="finish-highlight finish-top10">8th</span></span></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/e60e94_28patrick.600.1.jpg','Danica Patrick\'s #7 Motorola car at Andretti Green Racing, 2007 IndyCar season.. Dallara/Honda. Started 8th, finished 8th.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--patrick)">2007</span>
+        <span class="car-num" style="color:var(--patrick)">#7</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/e60e94_28patrick.600.1.jpg"
+             alt="Danica Patrick 2007 — Andretti Green Racing Motorola car"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: New York Times</span>
+        </div>
+        <div class="img-source-badge">New York Times</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Dallara / Honda</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#7</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Andretti Green Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsor</span><span class="detail-value">Motorola</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">8th / <span class="finish-highlight finish-top10">8th</span></span></div>
+        <div></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/1cbe33_12-07-Classic-Rewind-Motegi2008.jpg','Danica Patrick #7 Motorola car at Andretti Green Racing, 2008 IndyCar season (. Dallara/Honda. Started 5th, finished 22nd.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--patrick)">2008</span>
+        <span class="car-num" style="color:var(--patrick)">#7</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/1cbe33_12-07-Classic-Rewind-Motegi2008.jpg"
+             alt="Danica Patrick 2008 IndyCar — #7 Motorola / Andretti Green Racing"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: IndyCar.com</span>
+        </div>
+        <div class="img-source-badge">IndyCar.com</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Dallara / Honda</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#7</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Andretti Green Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsor</span><span class="detail-value">Motorola</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">5th / <span class="finish-highlight finish-dnf">22nd</span></span></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/550967_1280px-Danica_Patrick_Car_2009_Indy_500_.jpg','Danica Patrick\'s #7 Boost Mobile / Motorola Dallara/Honda on Pole Day at the 2009 Indianapolis 500. Andretti Green Racing. She qualified 10th and finished 3rd — the best-ever finish by a woman at Indianapolis.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--patrick)">2009</span>
+        <span class="car-num" style="color:var(--patrick)">#7</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/550967_1280px-Danica_Patrick_Car_2009_Indy_500_.jpg"
+             alt="Danica Patrick #7 Boost Mobile car on Pole Day at the 2009 Indianapolis 500"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: Wikimedia Commons (CC BY-SA 3.0)</span>
+        </div>
+        <div class="img-source-badge">Wikimedia Commons (CC BY-SA 3.0)</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Dallara / Honda</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#7</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Andretti Green Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsors</span><span class="detail-value">Boost Mobile · Motorola</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">10th / <span class="finish-highlight finish-top10">3rd ★ Women's Record</span></span></div>
+        <div><span class="notable-badge" style="background:var(--patrick);color:#fff">🏆 Best Finish by a Woman at Indy (3rd)</span></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/de2d33_Danica_Patrick_Car_2010_Indy_500_Practic.jpg','Danica Patrick\'s #7 GoDaddy.com car during Practice Day 7 at the 2010 Indianapolis 500. Andretti Autosport, Dallara/Honda. Started 23rd, finished 6th.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--patrick)">2010</span>
+        <span class="car-num" style="color:var(--patrick)">#7</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/de2d33_Danica_Patrick_Car_2010_Indy_500_Practic.jpg"
+             alt="Danica Patrick #7 GoDaddy car during 2010 Indianapolis 500 Practice"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: Wikimedia Commons</span>
+        </div>
+        <div class="img-source-badge">Wikimedia Commons</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Dallara / Honda</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#7</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Andretti Autosport</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsor</span><span class="detail-value">GoDaddy</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">23rd / <span class="finish-highlight finish-top10">6th</span></span></div>
+        <div></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/564b4f_Danica_Patrick_2011_Indy_Japan_300_Race_.jpg','Danica Patrick\'s #7 GoDaddy car during the 2011 IndyCar season (. Andretti Autosport, Dallara/Honda. Started 25th, finished 10th — her final IndyCar-era 500.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--patrick)">2011</span>
+        <span class="car-num" style="color:var(--patrick)">#7</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/564b4f_Danica_Patrick_2011_Indy_Japan_300_Race_.jpg"
+             alt="Danica Patrick #7 GoDaddy car at 2011 IndyCar season"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: Wikimedia Commons</span>
+        </div>
+        <div class="img-source-badge">Wikimedia Commons</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Dallara / Honda</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#7</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Andretti Autosport</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsor</span><span class="detail-value">GoDaddy</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">25th / <span class="finish-highlight finish-top10">10th</span></span></div>
+        <div></div>
+      </div>
+    </div>
+    <div class="year-card" onclick="openLightbox('images/778fed_usa_today_10844046.jpg','Danica Patrick\'s #13 GoDaddy Dallara/Chevrolet at the 2018 Indianapolis 500. Ed Carpenter Racing. She qualified 7th and finished 30th — her final Indy 500 start, her farewell season.')">
+      <div class="card-year-banner" style="background:linear-gradient(90deg,#1a1a1a,#111)">
+        <span style="color:var(--patrick)">2018</span>
+        <span class="car-num" style="color:var(--patrick)">#13</span>
+      </div>
+      <div class="card-img-wrap">
+        <img src="images/778fed_usa_today_10844046.jpg"
+             alt="Danica Patrick #13 GoDaddy car at the 2018 Indianapolis 500"
+             style="object-position: center 25%;"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">🏎</span>
+          <span>Image not available offline<br>Source: USA Today / SB Nation</span>
+        </div>
+        <div class="img-source-badge">USA Today / SB Nation</div>
+      </div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Chassis</span><span class="detail-value">Dallara / Chevrolet</span></div>
+        <div class="detail-row"><span class="detail-label">Car #</span><span class="detail-value">#13</span></div>
+        <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Ed Carpenter Racing</span></div>
+        <div class="detail-row"><span class="detail-label">Sponsor</span><span class="detail-value">GoDaddy</span></div>
+        <div class="detail-row"><span class="detail-label">Start / Finish</span><span class="detail-value">7th / <span class="finish-highlight finish-dnf">30th</span></span></div>
+        <div><span class="notable-badge silver">Final Indianapolis 500 Start</span></div>
+      </div>
+    </div>
+
+  </div><!-- /year-grid -->
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  DOWNLOAD SCRIPT                            -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="download-section">
+  <a href="print.html" target="_blank" style="display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--card);border:1px solid var(--accent);border-radius:8px;text-decoration:none;color:var(--text);margin-bottom:10px">
+    <span style="font-size:1.5em">🖨</span>
+    <div>
+      <strong style="color:var(--accent)">Print / Save as PDF</strong> — opens a print-ready version (one car per page)
+      <div style="font-size:0.82em;color:var(--muted);margin-top:2px">Open the link, then use your browser's Print → Save as PDF. All 22 cards, driver name + year at top of each page.</div>
+    </div>
+  </a>
+  <button class="download-toggle" onclick="toggleDownload()">
+    <span class="icon">📥</span>
+    <div>
+      <strong>Save Images Locally</strong> — click to expand Python download script
+      <div style="font-size:0.82em;color:var(--muted);margin-top:2px">Run this script to download all images to the <code>images/</code> subfolder alongside this HTML file</div>
+    </div>
+  </button>
+  <div class="download-content" id="download-content">
+    <p>Save the script below as <strong>download_images.py</strong> in the same folder as this HTML file, then run: <code>python3 download_images.py</code></p>
+    <pre class="script-code" id="script-content">#!/usr/bin/env python3
+"""
+Indy 500 Women's Car Gallery — Image Downloader
+Downloads all gallery images and saves them locally.
+Run from the same directory as gallery.html
+"""
+import os, urllib.request, time
+
+IMAGES = {
+    # Janet Guthrie
+    "images/janet_guthrie/1977_indy500.jpg":
+        "https://www.snaplap.net/wp-content/uploads/2016/03/Janet-Guthrie-1977.jpg",
+    "images/janet_guthrie/1978_indy500_race.jpg":
+        "images/9f12ae_GuthrieWildcat.jpg",
+        "images/janet_guthrie/1979_indy500_a.jpg":
+        "https://collections-media.thehenryford.org/CollectionImages/_detail/photos/thf140173.jpg",
+    "images/janet_guthrie/1979_indy500_b.jpg":
+        "https://collections-media.thehenryford.org/CollectionImages/_detail/photos/thf140174.jpg",
+
+    # Lyn St. James
+    "images/lyn_st_james/lola_jcpenney_1992_1995.jpg":
+        "https://live.staticflickr.com/3409/3645277195_ac89230f06_h.jpg",
+    "images/lyn_st_james/reynard_96i_1996.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/4/41/Greg-moore_mid-hio-cart_08-10-1996.jpg",
+    "images/lyn_st_james/dallara_team_scandia_1997_2000.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/7/7b/Robbiebuhl.jpg",
+
+    # Danica Patrick
+    "images/danica_patrick/2005_indy500.jpg":
+        "images/8ea522_Danica_Patrick_27s_first_indy_500_car_at.jpg",
+    "images/danica_patrick/2006_indy500.jpg":
+        "images/f0a3aa_2006-CAR-16-INDY-500.jpeg",
+    "images/danica_patrick/2007_indycar.jpg":
+        "images/e60e94_28patrick.600.1.jpg",
+    "images/danica_patrick/2008_indycar.jpg":
+        "images/1cbe33_12-07-Classic-Rewind-Motegi2008.jpg",
+    "images/danica_patrick/2009_indy500_poleday.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/3/3e/Danica_Patrick_Car_2009_Indy_500_Pole_Day.JPG",
+    "images/danica_patrick/2010_indy500.jpg":
+        "images/de2d33_Danica_Patrick_Car_2010_Indy_500_Practic.jpg",
+    "images/danica_patrick/2011_indycar.jpg":
+        "images/564b4f_Danica_Patrick_2011_Indy_Japan_300_Race_.jpg",
+}
+
+def download(local_path, url):
+    os.makedirs(os.path.dirname(local_path), exist_ok=True)
+    if os.path.exists(local_path):
+        print(f"  SKIP (exists): {local_path}")
+        return
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as r, open(local_path, "wb") as f:
+            f.write(r.read())
+        print(f"  OK  {local_path}  ({os.path.getsize(local_path):,} bytes)")
+    except Exception as e:
+        print(f"  ERR {local_path}: {e}")
+
+print("Downloading Indy 500 gallery images...")
+for path, url in IMAGES.items():
+    download(path, url)
+    time.sleep(0.5)
+print("\\nDone! Open gallery.html — images will now load from local files.")
+print("Tip: Update the <img src=> tags in gallery.html to use local paths if desired.")
+</pre>
+    <button class="copy-btn" onclick="copyScript()">📋 Copy Script to Clipboard</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Images sourced from:
+    <a href="https://www.snaplap.net" target="_blank">SnapLap.net</a> ·
+    <a href="https://commons.wikimedia.org" target="_blank">Wikimedia Commons</a> ·
+    <a href="https://www.thehenryford.org/collections-and-research/digital-collections/" target="_blank">The Henry Ford Digital Collections</a>
+  </p>
+  <p style="margin-top:6px">Race data sources: IMS Historical Stats · Wikipedia Indianapolis 500 articles · Janet Guthrie official records · doctorindy.com</p>
+  <p style="margin-top:6px; color:#555">Gallery updated April 2026 · Data cross-checked against IMS official statistics · All images remain property of their respective owners</p>
+</footer>
+
+<script>
+// Lightbox
+function openLightbox(src, caption) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb-caption').textContent = caption;
+  document.getElementById('lightbox').classList.add('active');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+// Download toggle
+function toggleDownload() {
+  document.getElementById('download-content').classList.toggle('open');
+}
+
+// Copy script
+function copyScript() {
+  const text = document.getElementById('script-content').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = '📋 Copy Script to Clipboard', 2000);
+  });
+}
+</script>
+</body>
+</html>

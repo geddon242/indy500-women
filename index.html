@@ -1,1 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Women of the Indy 500</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', serif;
+      background: #0a0a0a;
+      color: #e8e0d0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      letter-spacing: 0.05em;
+      text-align: center;
+      margin-bottom: 8px;
+      color: #f0e8d0;
+    }
+    .subtitle {
+      font-size: 1rem;
+      color: #a09080;
+      text-align: center;
+      margin-bottom: 56px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-style: italic;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 680px;
+      width: 100%;
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 28px 24px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    a.card:hover {
+      border-color: #c8a060;
+      background: #141414;
+    }
+    .card-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c8a060;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      color: #f0e8d0;
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 0.82rem;
+      color: #888;
+      line-height: 1.5;
+    }
+    .dark { background: #111; }
+    .light { background: #faf5ec; border-color: #ddd; }
+    .light .card-label { color: #8b6914; }
+    .light .card-title { color: #1a1a1a; }
+    .light .card-desc { color: #666; }
+    .light:hover { border-color: #8b6914; background: #f5eedd; }
+    footer {
+      margin-top: 56px;
+      font-size: 0.75rem;
+      color: #555;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Women of the Indy 500</h1>
+  <p class="subtitle">Janet Guthrie &middot; Lyn St. James &middot; Danica Patrick</p>
 
+  <div class="grid">
+    <a class="card dark" href="gallery.html">
+      <div class="card-label">Dark theme</div>
+      <div class="card-title">Gallery</div>
+      <div class="card-desc">Scrollable card gallery with driver profiles and race history.</div>
+    </a>
+    <a class="card light" href="gallery-v2.html">
+      <div class="card-label">Light theme</div>
+      <div class="card-title">Gallery</div>
+      <div class="card-desc">Same gallery in a cream &amp; gold vintage style.</div>
+    </a>
+    <a class="card dark" href="print.html">
+      <div class="card-label">Dark theme</div>
+      <div class="card-title">Print / PDF</div>
+      <div class="card-desc">One card per page, formatted for printing or saving as PDF.</div>
+    </a>
+    <a class="card light" href="print-v2.html">
+      <div class="card-label">Light theme</div>
+      <div class="card-title">Print / PDF</div>
+      <div class="card-desc">Same PDF layout in the cream &amp; gold style.</div>
+    </a>
+  </div>
+
+  <footer>Women at Indianapolis Motor Speedway, 1977–2018</footer>
+</body>
+</html>
